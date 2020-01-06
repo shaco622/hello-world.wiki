@@ -9,6 +9,7 @@ yum install -y --cacheonly --disablerepo=* /root/docker/yum/*.rpm
 
 # docker file drevers
 yum install -y --cacheonly --disablerepo=* /root/docker/dm/*.rpm
+
 yum install -y --cacheonly --disablerepo=* /root/docker/lvm2/*.rpm
 
 # container-selinux
@@ -20,11 +21,13 @@ yum install -y --cacheonly --disablerepo=* /root/docker/docker-ce/*.rpm
 
 # enable start docker service
 systemctl enable docker
+
 systemctl start docker
 
 
 # docker status & docker version
 systemctl status docker
+
 docker version
 
 2019-12-31 docker version 19.03.5 버전
@@ -62,6 +65,7 @@ docker load < flannel_v0.11.0-amd64.tar
 # Deploying Kubernetes cluster
 
 swapoff -a
+
 sudo -i bash
 
 echo "kernel.sem = 250 32000 32 4096" >> /etc/sysctl.conf
