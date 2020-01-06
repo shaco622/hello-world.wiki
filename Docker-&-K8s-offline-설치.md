@@ -57,7 +57,9 @@ docker load < flannel_v0.11.0-amd64.tar
 
 swapoff -a
 sudo -i bash
+
 echo "kernel.sem = 250 32000 32 4096" >> /etc/sysctl.conf
+
 echo "vm.max_map_count = 5242880" >> /etc/sysctl.conf
 
 echo "source <(kubectl completion bash)" >> ~/.bashrc
