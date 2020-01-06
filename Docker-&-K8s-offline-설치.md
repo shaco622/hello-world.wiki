@@ -38,11 +38,17 @@ yum install -y --skip-broken --cacheonly --disablerepo=* /root/kube/*.rpm
 kubeadm config images list
 
 k8s.gcr.io/kube-apiserver:v1.16.4
+
 k8s.gcr.io/kube-controller-manager:v1.16.4
+
 k8s.gcr.io/kube-scheduler:v1.16.4
+
 k8s.gcr.io/kube-proxy:v1.16.4
+
 k8s.gcr.io/pause:3.1
+
 k8s.gcr.io/etcd:3.3.15-0
+
 k8s.gcr.io/coredns:1.6.2
 
 # Load Kubernetes Images (offline machine)
@@ -66,15 +72,19 @@ echo "source <(kubectl completion bash)" >> ~/.bashrc
 
 # 마스터 노드에서 진행
 kubectl version
+
 kubeadm init --pod-network-cidr=10.244.0.0/16 --kubernetes-version=v1.16.4 --ignore-preflight-errors=all
 
 # 초기화 완료 후
 mkdir -p $HOME/.kube
+
 sudo cp -i /etc/kubernetes/admin.conf $HOME/.kube/config
+
 sudo chown $(id -u):$(id -g) $HOME/.kube/config
 
 # kubelet.service를 시작하고 활성화
 systemctl enable kubelet.service
+
 systemctl start kubelet.service
 
 # pod network install
