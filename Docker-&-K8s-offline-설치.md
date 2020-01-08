@@ -87,7 +87,7 @@ echo "source <(kubectl completion bash)" >> ~/.bashrc
  setenforce 0
  
  
-# Swap 파일 시스템 Disable (Only Master01~03, Worker01~02)
+# Swap 파일 시스템 Disable (All)
  swapoff -a
 
  vi /etc/fstab
